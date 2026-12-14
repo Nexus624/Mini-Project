@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light engineering theme is the default. The dark palette stays available
+   as an opt-in class so saved preferences keep working. */
+:root {
+  --bg: #f7f8fc;
+  --panel: #ffffff;
+  --panel-2: #f2f4f9;
+  --border: #e2e6ef;
+  --text: #1b2130;
+  --muted: #5f6b83;
+  --grid: rgba(28, 38, 64, 0.05);
+  --bg-rgb: 247 248 252;
+  --panel-rgb: 255 255 255;
+  --panel-2-rgb: 242 244 249;
+  --border-rgb: 226 230 239;
+  --text-rgb: 27 33 48;
+  --muted-rgb: 95 107 131;
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #0e1117;
+  --panel: #141922;
+  --panel-2: #1a212c;
+  --border: #28313e;
+  --text: #e8edf5;
+  --muted: #93a1b5;
+  --grid: rgba(120, 160, 200, 0.08);
+  --bg-rgb: 14 17 23;
+  --panel-rgb: 20 25 34;
+  --panel-2-rgb: 26 33 44;
+  --border-rgb: 40 49 62;
+  --text-rgb: 232 237 245;
+  --muted-rgb: 147 161 181;
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background: rgba(109, 40, 217, 0.2);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cdd5e3;
+  border-radius: 8px;
+}
+html.dark *::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .panel {
+    @apply bg-panel border border-line;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-panel px-3 py-1.5 text-[13px] font-medium text-ink shadow-[0_1px_1px_rgba(16,24,40,0.04)] transition-colors hover:border-rf/40 hover:bg-panel2 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-transparent bg-rf text-white shadow-[0_2px_6px_rgba(109,40,217,0.25)] hover:border-transparent hover:bg-[#5b21b6];
+  }
+  .btn-danger {
+    @apply border-err/30 text-err hover:border-err/60 hover:bg-err/10;
+  }
+  .btn-icon {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-muted transition-colors hover:border-line hover:bg-panel2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-30;
+  }
+  .btn-icon-active {
+    @apply border-rf/40 bg-rf/10 text-rf;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded border border-line bg-panel2 px-2 py-0.5 text-[11px] font-medium text-muted;
+  }
+
+  .field-label {
+    @apply mb-1 block text-[11px] font-semibold uppercase tracking-wide text-muted;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-bg px-2.5 py-1.5 text-[13px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-rf/60;
+  }
+  .section-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-panel p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-colors hover:border-rf/30;
+  }
+  .mono {
+    font-family: "JetBrains Mono", SFMono-Regular, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.grid-bg {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(620px 320px at 18% 0%, rgba(109, 40, 217, 0.1), transparent 70%),
+    radial-gradient(520px 320px at 86% 18%, rgba(13, 148, 136, 0.09), transparent 70%);
+}
